@@ -1,0 +1,46 @@
+name: Publish
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - '*.*.*'
+      - 'v*.*.*'
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: https://registry.npmjs.org
+      - name: Install npm with trusted publishing support
+        run: npm install --global npm@11
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm run build
+      - name: Check release tag matches package version
+        shell: bash
+        run: |
+          tag_version="${GITHUB_REF_NAME#v}"
+          package_version="$(node -p "require('./package.json').version")"
+          test "$tag_version" = "$package_version"
+      - name: Publish with provenance
+        shell: bash
+        run: |
+          if [ -z "${NPM_TOKEN_SECRET}" ]; then
+            unset NODE_AUTH_TOKEN
+            npm config delete //registry.npmjs.org/:_authToken || true
+          else
+            export NODE_AUTH_TOKEN="${NPM_TOKEN_SECRET}"
+          fi
+          npm publish --provenance --access public
+        env:
+          RELEASE_MODE: 'true'
+          NPM_TOKEN_SECRET: ${{ secrets.NPM_TOKEN }}

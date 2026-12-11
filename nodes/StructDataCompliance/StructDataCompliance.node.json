@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-structdata-compliance.structDataCompliance",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Data & Storage", "Utility"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/linceatl902-hub/n8n-nodes-structdata-compliance?tab=readme-ov-file#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/linceatl902-hub/n8n-nodes-structdata-compliance#readme"
+			}
+		]
+	}
+}
