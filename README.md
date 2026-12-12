@@ -99,3 +99,16 @@ Configure the package's [npm trusted publisher](https://docs.npmjs.com/trusted-p
 ## License
 
 [MIT](LICENSE.md), copyright StructData Lab.
+
+<!-- STUDIO-CATALOG:START -->
+## More Deterministic Data & Compliance Tools by StructData Lab
+
+| Tool | Coverage & Key Output | Access Channels | Pricing |
+| --- | --- | --- | --- |
+| EUDR Deforestation V3/V4 & TRACES Geometry Auditor | JRC V3/V4 baseline comparison, Hansen canopy loss, TRACES geometry repair, and DDS technical drafts. | [Apify Store](https://apify.com/structdata_lab/eudr-traces-deforestation-auditor) / [n8n Node](https://www.npmjs.com/package/n8n-nodes-structdata-compliance) / [GitHub](https://github.com/linceatl902-hub/n8n-nodes-structdata-compliance) | PPE $0.030 / plot-audited ($30.00 / 1k) + Cloud Run / RapidAPI |
+| EU CLP-2027 & GHS SDS 16-Section PDF & ECHA UFI Auditor | Verbatim SDS extraction, offline ECHA UFI decoding, Decimal BOM checks, CLP new hazards and UN transport consistency. | [Apify Store](https://apify.com/structdata_lab/eu-clp-sds-ufi-auditor) / [RapidAPI](https://rapidapi.com/linceatl902hub/api/eu-clp-2027-sds-pdf-echa-ufi-compliance-auditor) / [REST API](https://structdata-clp-sds-auditor-914519617117.europe-west1.run.app) / [n8n Node](https://www.npmjs.com/package/n8n-nodes-structdata-compliance) / [GitHub](https://github.com/linceatl902-hub/n8n-nodes-structdata-compliance) | PPE $0.050 / sds-audited ($50.00 / 1k) + Cloud Run / RapidAPI |
+| EPD Green Building Products & Leads Scraper | Extract 25,000+ building material EPDs, manufacturer emails, 5-yr expiry dates, PDF links, and 2,100+ global LCA consultants from Environdec (EN 15804). | [Apify Store](https://apify.com/structdata_lab/environdec-epd-scraper) | PPE $0.0025 / dataset-item ($2.50 / 1k) |
+| GreenBook Live & BREEAM Directory Scraper | Extract 55,000+ BREEAM certified buildings, BES 6001 responsible sourcing products, and EN 15804 EPDs from BRE GreenBookLive with ISO expiry dates, renewal windows, and direct certificate PDF links. | [Apify Store](https://apify.com/structdata_lab/breeam-greenbook-live-scraper) | PPE $0.0025 / record-extracted ($2.50 / 1k) |
+| Autodesk App Store & Marketplace Leads Scraper | Extract Revit & AutoCAD plugin vendors' verified emails, websites, pricing, ratings, and version compatibility from Autodesk App Store (Civil 3D, Inventor, Fusion, Navisworks, Maya). | [Apify Store](https://apify.com/structdata_lab/autodesk-app-store-scraper) | PPE $0.003 / dataset-item ($3.00 / 1k) |
+| SketchUp Extension Warehouse Leads Scraper | Extract SketchUp plugin studios' verified emails, websites, installs, pricing, and version compatibility from Extension Warehouse. Clean B2B software vendor leads aligned for Clay, n8n, and AEC CRMs. | [Apify Store](https://apify.com/structdata_lab/sketchup-extension-warehouse-scraper) | PPE $0.002 / dataset-item ($2.00 / 1k) |
+<!-- STUDIO-CATALOG:END -->
