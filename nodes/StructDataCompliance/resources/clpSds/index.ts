@@ -1,5 +1,10 @@
 import type { INodeProperties } from 'n8n-workflow';
 
+const CLP_BASE_URL =
+	'={{$credentials.authMode === "direct" ? ($credentials.clpBaseUrl || "https://structdata-clp-sds-auditor-914519617117.europe-west1.run.app") : "https://eu-clp-2027-sds-pdf-echa-ufi-compliance-auditor.p.rapidapi.com"}}';
+const CLP_RAPIDAPI_HOST =
+	'={{$credentials.authMode === "direct" ? undefined : "eu-clp-2027-sds-pdf-echa-ufi-compliance-auditor.p.rapidapi.com"}}';
+
 export const clpSdsOperations: INodeProperties = {
 	displayName: 'Operation',
 	name: 'operation',
@@ -18,6 +23,8 @@ export const clpSdsOperations: INodeProperties = {
 			action: 'Audit a safety data sheet and check chemical compliance',
 			routing: {
 				request: {
+					baseURL: CLP_BASE_URL,
+					headers: { 'X-RapidAPI-Host': CLP_RAPIDAPI_HOST },
 					method: 'POST',
 					url: '/v1/clp-sds/audit',
 				},
@@ -30,6 +37,8 @@ export const clpSdsOperations: INodeProperties = {
 			action: 'Validate an ECHA UFI checksum and verify VAT country consistency',
 			routing: {
 				request: {
+					baseURL: CLP_BASE_URL,
+					headers: { 'X-RapidAPI-Host': CLP_RAPIDAPI_HOST },
 					method: 'POST',
 					url: '/v1/clp-sds/ufi/validate',
 				},
@@ -42,6 +51,8 @@ export const clpSdsOperations: INodeProperties = {
 			action: 'Verify mixture concentration closure and EUH thresholds',
 			routing: {
 				request: {
+					baseURL: CLP_BASE_URL,
+					headers: { 'X-RapidAPI-Host': CLP_RAPIDAPI_HOST },
 					method: 'POST',
 					url: '/v1/clp-sds/bom/verify',
 				},

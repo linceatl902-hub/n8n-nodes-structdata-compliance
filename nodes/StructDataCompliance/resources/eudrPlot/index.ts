@@ -1,5 +1,10 @@
 import type { INodeProperties } from 'n8n-workflow';
 
+const EUDR_BASE_URL =
+	'={{$credentials.authMode === "direct" ? ($credentials.eudrBaseUrl || "https://structdata-eudr-traces-auditor-914519617117.europe-west1.run.app") : "https://eudr-deforestation-v3-v4-traces-geometry-auditor.p.rapidapi.com"}}';
+const EUDR_RAPIDAPI_HOST =
+	'={{$credentials.authMode === "direct" ? undefined : "eudr-deforestation-v3-v4-traces-geometry-auditor.p.rapidapi.com"}}';
+
 export const eudrPlotOperations: INodeProperties = {
 	displayName: 'Operation',
 	name: 'operation',
@@ -18,6 +23,8 @@ export const eudrPlotOperations: INodeProperties = {
 			action: 'Audit plots against forest baselines and canopy loss',
 			routing: {
 				request: {
+					baseURL: EUDR_BASE_URL,
+					headers: { 'X-RapidAPI-Host': EUDR_RAPIDAPI_HOST },
 					method: 'POST',
 					url: '/v1/eudr/audit',
 				},
@@ -30,6 +37,8 @@ export const eudrPlotOperations: INodeProperties = {
 			action: 'Compare a coordinate against forest baselines and canopy loss',
 			routing: {
 				request: {
+					baseURL: EUDR_BASE_URL,
+					headers: { 'X-RapidAPI-Host': EUDR_RAPIDAPI_HOST },
 					method: 'POST',
 					url: '/v1/eudr/raster/compare',
 				},
@@ -42,6 +51,8 @@ export const eudrPlotOperations: INodeProperties = {
 			action: 'Generate a TRACES NT submission and DDS draft',
 			routing: {
 				request: {
+					baseURL: EUDR_BASE_URL,
+					headers: { 'X-RapidAPI-Host': EUDR_RAPIDAPI_HOST },
 					method: 'POST',
 					url: '/v1/eudr/dds/package',
 				},
@@ -54,6 +65,8 @@ export const eudrPlotOperations: INodeProperties = {
 			action: 'Repair WGS84 plot geometry and verify the four hectare polygon rule',
 			routing: {
 				request: {
+					baseURL: EUDR_BASE_URL,
+					headers: { 'X-RapidAPI-Host': EUDR_RAPIDAPI_HOST },
 					method: 'POST',
 					url: '/v1/eudr/geometry/repair',
 				},
@@ -142,13 +155,13 @@ export const eudrPlotFields: INodeProperties[] = [
 				displayName: 'Max Plots',
 				name: 'maxPlots',
 				type: 'number',
-				default: 1000,
+				default: 1,
 				typeOptions: {
 					minValue: 1,
-					maxValue: 1000,
+					maxValue: 2,
 					numberPrecision: 0,
 				},
-				description: 'Maximum number of plots accepted in this request',
+				description: 'Maximum number of plots accepted in a single HTTP request (1 to 2)',
 				routing: {
 					send: {
 						type: 'body',

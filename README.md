@@ -30,7 +30,7 @@ Every operation sends a POST request to the configured StructData Compliance gat
 | Package DDS Submission  | `/v1/eudr/dds/package`     | GeoJSON, KML, or CSV text and input format; request TRACES NT GeoJSON and a SHA-256 Annex II DDS draft                                                          |
 | Repair Geometry Offline | `/v1/eudr/geometry/repair` | GeoJSON, KML, or CSV text and input format; repair WGS84 geometry and check the 4-hectare polygon rule                                                          |
 
-**Payload** is text, including for GeoJSON. Use a FeatureCollection containing your plots. The default empty FeatureCollection is a starting template. **Input Format** defaults to automatic detection. Plot audits default to raster checks enabled and a maximum of 1,000 plots. Add optional country fields only when you have a country value accepted by your gateway.
+**Payload** is text, including for GeoJSON. Use a FeatureCollection containing up to 2 plots per HTTP request (iterate over larger batches with n8n's Split In Batches / Loop Over Items node). **Input Format** defaults to automatic detection. Plot audits default to raster checks enabled and 1 plot per request (maximum 2). Add optional country fields only when you have a country value accepted by your gateway.
 
 "Offline" geometry repair describes the gateway operation. The node still sends an HTTP request to the configured gateway.
 
@@ -65,13 +65,12 @@ Enter Section 2 codes as arrays such as `["H225","H319","H336"]` and `[]`. These
 
 Create a **StructData Compliance API** credential:
 
-1. Obtain an API key from the self-serve Dodo Payments or Paddle checkout linked in your StructData Compliance service documentation. The reference slot is `https://checkout.structdata.example/compliance-api`.
-2. Enter the key in **API Key**. The credential sends it in the `X-API-Key` header.
-3. Set **API Base URL** to your deployed StructData Compliance Cloud Run gateway, without a trailing slash, for example `https://clp-sds-auditor-xxxxx-ew.a.run.app`.
-4. Optionally set **Self-Serve Billing Portal URL (Optional)** to the actual checkout or billing portal URL used by your team for API key purchases, rotation, or top-ups.
-5. Test the credential. It sends `KMTT-DSP3-7FD7-6RWY` to `/v1/clp-sds/ufi/validate`, exercising the gateway's API key middleware through an in-memory UFI check without external quota use.
-
-The `.example` addresses and the Cloud Run hostname above are placeholders. Replace the base URL and checkout reference with your deployment's documented addresses. The billing portal field is stored for team reference and is not sent to the gateway or used for checkout by this node.
+1. Subscribe to one or both live StructData Lab APIs on RapidAPI Hub to obtain your single RapidAPI Key:
+   - CLP-2027 SDS & ECHA UFI API: https://rapidapi.com/linceatl902hub/api/eu-clp-2027-sds-pdf-echa-ufi-compliance-auditor
+   - EUDR Deforestation V3-V4 & TRACES Auditor API: https://rapidapi.com/linceatl902hub/api/eudr-deforestation-v3-v4-traces-geometry-auditor
+2. Keep **Authentication Mode** set to **RapidAPI Key (Self-Serve Subscription)** and paste your RapidAPI key into **API Key**. The node automatically attaches `X-RapidAPI-Key` and routes each resource to its matching RapidAPI gateway (`eu-clp-2027-sds-pdf-echa-ufi-compliance-auditor.p.rapidapi.com` for CLP-2027 SDS & UFI, and `eudr-deforestation-v3-v4-traces-geometry-auditor.p.rapidapi.com` for EUDR Plot & Baseline).
+3. For private enterprise gateways, switch **Authentication Mode** to **Direct Cloud Run Key (X-API-Key)** and confirm **CLP-2027 SDS Service Base URL** (`https://structdata-clp-sds-auditor-914519617117.europe-west1.run.app`) and **EUDR Plot Service Base URL** (`https://structdata-eudr-traces-auditor-914519617117.europe-west1.run.app`).
+4. Test the credential. It validates `KMTT-DSP3-7FD7-6RWY` against `/v1/clp-sds/ufi/validate`.
 
 ## Compatibility
 

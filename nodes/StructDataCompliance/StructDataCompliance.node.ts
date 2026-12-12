@@ -22,7 +22,8 @@ export class StructDataCompliance implements INodeType {
 		outputs: [NodeConnectionTypes.Main],
 		credentials: [{ name: 'structDataComplianceApi', required: true }],
 		requestDefaults: {
-			baseURL: '={{$credentials.baseUrl}}',
+			baseURL:
+				'={{$parameter["resource"] === "clpSds" ? ($credentials.authMode === "direct" ? ($credentials.clpBaseUrl || "https://structdata-clp-sds-auditor-914519617117.europe-west1.run.app") : "https://eu-clp-2027-sds-pdf-echa-ufi-compliance-auditor.p.rapidapi.com") : ($credentials.authMode === "direct" ? ($credentials.eudrBaseUrl || "https://structdata-eudr-traces-auditor-914519617117.europe-west1.run.app") : "https://eudr-deforestation-v3-v4-traces-geometry-auditor.p.rapidapi.com")}}',
 			headers: {
 				Accept: 'application/json',
 				'Content-Type': 'application/json',

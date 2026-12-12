@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-structdata-compliance",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Declarative n8n integration for StructData Compliance EUDR and CLP-2027 SDS audits",
 	"license": "MIT",
 	"homepage": "https://github.com/linceatl902-hub/n8n-nodes-structdata-compliance#readme",
